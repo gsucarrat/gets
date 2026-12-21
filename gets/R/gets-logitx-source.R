@@ -458,7 +458,7 @@ gets.logitx <- function(x, t.pval=0.05, wald.pval=t.pval,
     gum.result[,"std.error"] <- sqrt(diag(x$vcov))
     gum.result[,"t-stat"] <- gum.result[,"coef"]/gum.result[,"std.error"]
     gum.result[,"p-value"] <-
-      pt(abs(gum.result[,"t-stat"]), df=x$df, lower.tail=FALSE)    
+      pt(abs(gum.result[,"t-stat"]), df=x$df, lower.tail=FALSE)*2
     result1$gum.result <- gum.result
   }
     
